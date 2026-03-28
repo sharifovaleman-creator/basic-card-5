@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>basic crd 5</title>
+</head>
+<body>
+  <style>
+    @property --rotate {
+  syntax: "<angle>";
+  initial-value: 132deg;
+  inherits: false;
+}
+
+:root {
+  --card-height: 65vh;
+  --card-width: calc(var(--card-height) / 1.5);
+}
+
+
+body {
+  min-height: 100vh;
+  background: #212534;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  box-sizing: border-box;
+  
+  user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+-webkit-touch-callout: none;
+-webkit-tap-highlight-color: transparent;
+}
+
+
+.card {
+  background: #191c29;
+  width: var(--card-width);
+  height: var(--card-height);
+  padding: 3px;
+  position: relative;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  display: flex;
+  font-size: 1.5em;
+  color: #F3ECDF;
+  cursor: pointer;
+  font-family: cursive;
+  
+}
+
+.card:hover {
+  content:"";
+position:absolute;
+  background: url("lmn.png") center / cover no-repeat;
+  background-position: center;
+  opacity:1;
+transition:opacity 1s ease;
+z-index:0;
+}
+.card:hover:before, .card:hover:after {
+  animation: none;
+  opacity: 0;
+transition:opacity 2s ease;
+  
+}
+
+
+.card::before {
+  content: "";
+  width: 104%;
+  height: 102%;
+  border-radius: 8px;
+  background-image: linear-gradient(
+    var(--rotate)
+    , #457F87, #8B6638 43%, #F3ECDF);
+    position: absolute;
+    z-index: -1;
+    top: -1%;
+    left: -2%;
+    animation: spin 2.5s linear infinite;
+}
+
+.card::after {
+  position: absolute;
+  content: "";
+  top: calc(var(--card-height) / 9);
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+  transform: scale(1.);
+  filter: blur(calc(var(--card-height) / 9));
+  background-image: linear-gradient(
+    var(--rotate)
+    , #457F87, #8B6638 43%, #F3ECDF);
+    opacity: 1;
+  transition: opacity .5s;
+  animation: spin 2.5s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    --rotate: 0deg;
+  }
+  100% {
+    --rotate: 360deg;
+  }
+}
+
+.card-text {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  transition: opacity 0.5s ease;
+}
+
+.title {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.mini {
+  font-size: 18px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card:hover .card-text {
+  opacity: 0;
+}
+  </style>
+<div class="card">
+<div class="card-text">
+  <h2 class="title">Welcome</h2>
+  <p class="mini">simple design</p>
+  <p class="desc">
+    This card demonstrates a simple interactive design.
+    When the user taps or hovers, the text fades away and
+    the background image smoothly appears.
+  </p>
+</div>
+</div>
+</body>
+</html>
